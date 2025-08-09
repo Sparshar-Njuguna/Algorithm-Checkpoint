@@ -1,0 +1,37 @@
+Algorithm SentenceStats
+    // Declare variables (counters)
+    SET length ← 0
+    SET words ← 0
+    SET vowels ← 0
+
+    // Define set of vowels
+    SET vowelSet ← { 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U' }
+
+    // Read the sentence ending with a period
+    READ sentence
+
+    // For each character in the sentence
+    FOR each character ch in sentence DO
+        length ← length + 1
+
+        IF ch IN vowelSet THEN
+            vowels ← vowels + 1
+        ENDIF
+
+        IF ch = ' ' THEN
+            words ← words + 1
+        ENDIF
+    ENDFOR
+
+    // Convert space count to word count
+    IF length > 1 THEN
+        words ← words + 1
+    ELSE
+        words ← 0
+    ENDIF
+
+    // Display results
+    OUTPUT "Length (characters): ", length
+    OUTPUT "Number of words: ", words
+    OUTPUT "Number of vowels: ", vowels
+END Algorithm
